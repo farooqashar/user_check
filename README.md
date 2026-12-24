@@ -1,6 +1,6 @@
 # User Validation
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.1.2. The frontend is located at https://user-check.vercel.app/.
+This project uses [Angular CLI](https://github.com/angular/angular-cli) and Node.js 24.15 or newer in the 24.x series. The frontend is located at https://user-check.vercel.app/.
 
 ## Development server
 
@@ -16,7 +16,7 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `npm test` to execute the unit tests via [Vitest](https://vitest.dev/).
 
 ## Running end-to-end tests
 

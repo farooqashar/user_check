@@ -1,14 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { User } from './logged';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   selector: 'app-logged',
+  standalone: false,
   templateUrl: './logged.component.html',
   styleUrls: ['./logged.component.css'],
 })
 export class LoggedComponent implements OnInit {
-  message = '';
+  readonly message = signal('');
   json = '';
   model = new User('', '');
   submitted = false;
@@ -29,9 +30,9 @@ export class LoggedComponent implements OnInit {
       .get(`http://localhost:3000/check?json=${this.json}`)
       .subscribe((res) => {
         if (JSON.stringify(res).indexOf('success') != -1) {
-          this.message = 'You are logged in successfully!';
+          this.message.set('You are logged in successfully!');
         } else {
-          this.message = 'Invalid credentials!';
+          this.message.set('Invalid credentials!');
         }
       });
   }

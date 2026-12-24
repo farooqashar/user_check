@@ -1,4 +1,6 @@
+import { provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
 
 import { LoggedComponent } from './logged.component';
 
@@ -8,7 +10,9 @@ describe('LoggedComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LoggedComponent ]
+      declarations: [ LoggedComponent ],
+      imports: [FormsModule],
+      providers: [provideHttpClient()]
     })
     .compileComponents();
   });
