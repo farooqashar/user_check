@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { AppComponent } from './app.component';
 import { LoggedComponent } from './logged/logged.component';
 
@@ -12,10 +12,9 @@ import { LoggedComponent } from './logged/logged.component';
   ],
   imports: [
     BrowserModule,
-    HttpClientModule,
     FormsModule
   ],
-  providers: [],
+  providers: [provideHttpClient(withXhr())],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
